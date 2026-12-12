@@ -1,0 +1,6 @@
+{
+  "name": "Kumi Aleph Engine",
+  "description": "NeuroBIN ALEPH-Σ v28.4-DIRECT Node MX-SQ-3000 telemeter and cryptographic post-quantum engine by José Francisco Cantoriano Leyva (CALF8712186T5)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
