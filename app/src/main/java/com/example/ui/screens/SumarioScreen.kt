@@ -15,7 +15,7 @@ fun SumarioScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Solicitud & Sumario NeuroBIN") },
+                title = { Text("Sumario & Consulta ISC NeuroBIN") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -38,17 +38,17 @@ fun SumarioScreen() {
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Solicitud de Revisión Independiente",
+                            text = "Consulta al Consejo Científico Internacional",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text("• Fecha: 12 de diciembre de 2026")
-                        Text("• Proponente: José Francisco Cantoriano Leyva")
+                        Text("• Destinatario: webmaster@council.science")
+                        Text("• Autor: José Francisco Cantoriano Leyva")
                         Text("• ORCID: 0009-0007-6963-1205")
-                        Text("• Nodo de Referencia: MX-SQ-3000_G6")
-                        Text("• Apoyo de Revisión: Academia Co-scientist Beta")
+                        Text("• Fecha: 12 de diciembre de 2026")
+                        Text("• Apoyo: Academia Co-scientist Beta")
                     }
                 }
             }
@@ -60,14 +60,14 @@ fun SumarioScreen() {
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "1. Objeto y Estado de la Propuesta",
+                            text = "Postulado y Formalización Operativa",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "NeuroBIN propone estudiar representaciones binarias de eventos procedentes de dominios biológicos y artificiales, su semejanza y reglas de agrupamiento. Expresión: ∞ − n = NeuroBIN { ∞(H = 0.9998) − n(ε = 0.9940) = NeuroBin (∞) }.",
+                            text = "∞ − n = NeuroBIN { ∞(H = 0.9998) − n(ε = 0.9940) = NeuroBin(∞) }.\n\nSemejanza β = 1 − d/m sobre vectores binarios de longitud m, con umbrales H y ε ajustables.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -82,35 +82,14 @@ fun SumarioScreen() {
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "3. Piloto Propuesto: Bolsa de Frankfurt",
+                            text = "Anexo de Telemetría Android (OPPO CPH2669)",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Propuesta de evaluación rigurosa en el contexto de una casa de bolsa vinculada al mercado de Frankfurt. Inicio en entorno aislado con datos sintéticos, sin órdenes reales ni acceso a producción, garantizando la preservación de información personal.",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
-                }
-            }
-
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "4. Protección y Controles de Evaluación",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Inventario de funciones y flujos de datos, minimización estricta, protección en almacenamiento y transmisión (con cifrado post-cuántico ML-KEM-1024_Σ), retención y borrado definidos, y aislamiento de datos personales en registros y diagnósticos.",
+                            text = "• Nodo: MX-SQ-3000\n• Dispositivo: CPH2669_11\n• Ciclos de Consulta: 4 poll cycles\n• Cifrado: ML-KEM-1024_Σ\n• Privacidad: Enmascaramiento de IMEI, MAC y número de serie.",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
