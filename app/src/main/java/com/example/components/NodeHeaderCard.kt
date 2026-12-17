@@ -99,7 +99,7 @@ fun NodeHeaderCard(telemetry: TelemetryData) {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Divider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 1.dp)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 1.dp)
 
             Spacer(modifier = Modifier.height(8.dp))
 

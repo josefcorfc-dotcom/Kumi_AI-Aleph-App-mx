@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "KumiAuditRun": {
+      "title": "KumiAuditRun",
+      "description": "Redacted Kumi Gemini console execution and local security verification audit record owned by a signed-in user. Never stores raw credentials or API keys.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this audit record."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["check", "demo", "live"],
+          "description": "Execution mode (--check, --demo, or --live)."
+        },
+        "requestedModel": {
+          "type": "string",
+          "description": "Requested Gemini model identifier from allowlist."
+        },
+        "effectiveModel": {
+          "type": "string",
+          "description": "Actual model used after any automatic failover (e.g. gemini-3.5-flash-lite)."
+        },
+        "failoverUsed": {
+          "type": "boolean",
+          "description": "Whether automatic failover to gemini-3.5-flash-lite occurred."
+        },
+        "allowSend": {
+          "type": "boolean",
+          "description": "Explicit --allow-send toggle state during execution."
+        },
+        "maxOutputTokens": {
+          "type": "integer",
+          "description": "Validated max_output_tokens parameter (1..8192)."
+        },
+        "promptBytes": {
+          "type": "integer",
+          "description": "Exact UTF-8 byte length of prompt (0..32000)."
+        },
+        "checksPassed": {
+          "type": "integer",
+          "description": "Number of security/local checks passed."
+        },
+        "checksTotal": {
+          "type": "integer",
+          "description": "Total number of security/local checks evaluated."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["PASSED", "BLOCKED", "DEMO_OK", "LIVE_OK", "ERROR"],
+          "description": "Final redacted outcome of the run."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short redacted summary without credentials (max 1000 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "requestedModel",
+        "effectiveModel",
+        "failoverUsed",
+        "allowSend",
+        "maxOutputTokens",
+        "promptBytes",
+        "checksPassed",
+        "checksTotal",
+        "verdict",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/audit_runs/{runId}": {
+      "schema": { "$ref": "#/entities/KumiAuditRun" },
+      "description": "Per-user isolated audit log of Kumi Gemini console runs and exported JSON evidence summaries."
+    }
+  }
+}

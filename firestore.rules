@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAllowedModel(model) {
+      return model is string &&
+        model in ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-argon'];
+    }
+
+    function isValidAuditRun(data) {
+      return data.userId is string &&
+        data.userId.size() >= 1 &&
+        data.userId.size() <= 128 &&
+        data.userId == request.auth.uid &&
+        data.mode is string &&
+        data.mode in ['check', 'demo', 'live'] &&
+        isAllowedModel(data.requestedModel) &&
+        isAllowedModel(data.effectiveModel) &&
+        data.failoverUsed is bool &&
+        data.allowSend is bool &&
+        data.maxOutputTokens is int &&
+        data.maxOutputTokens >= 1 &&
+        data.maxOutputTokens <= 8192 &&
+        data.promptBytes is int &&
+        data.promptBytes >= 0 &&
+        data.promptBytes <= 32000 &&
+        data.checksPassed is int &&
+        data.checksPassed >= 0 &&
+        data.checksPassed <= 100 &&
+        data.checksTotal is int &&
+        data.checksTotal >= 1 &&
+        data.checksTotal <= 100 &&
+        data.checksPassed <= data.checksTotal &&
+        data.verdict is string &&
+        data.verdict in ['PASSED', 'BLOCKED', 'DEMO_OK', 'LIVE_OK', 'ERROR'] &&
+        data.summary is string &&
+        data.summary.size() >= 1 &&
+        data.summary.size() <= 1000 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/audit_runs/{runId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(runId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(runId) &&
+        incoming().keys().hasAll([
+          'userId', 'mode', 'requestedModel', 'effectiveModel',
+          'failoverUsed', 'allowSend', 'maxOutputTokens', 'promptBytes',
+          'checksPassed', 'checksTotal', 'verdict', 'summary',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'mode', 'requestedModel', 'effectiveModel',
+          'failoverUsed', 'allowSend', 'maxOutputTokens', 'promptBytes',
+          'checksPassed', 'checksTotal', 'verdict', 'summary',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidAuditRun(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(runId) &&
+        isValidAuditRun(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['summary', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(runId);
+    }
+  }
+}

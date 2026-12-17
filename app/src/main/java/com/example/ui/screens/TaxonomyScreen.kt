@@ -4,22 +4,38 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.NeuroBinRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TaxonomyScreen() {
+fun TaxonomyScreen(
+    onOpenKumiGemini: () -> Unit = {}
+) {
     val domains = NeuroBinRepository.domains
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Desambiguación Taxonómica") },
+                actions = {
+                    IconButton(
+                        onClick = onOpenKumiGemini,
+                        modifier = Modifier.testTag("top_bar_kumi_gemini_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Terminal,
+                            contentDescription = "Abrir consola Kumi · Gemini"
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -48,7 +64,7 @@ fun TaxonomyScreen() {
                 )
             }
 
-            items(domains) { domain ->
+            items(domains, key = { it.id }) { domain ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
